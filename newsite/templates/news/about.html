@@ -1,0 +1,236 @@
+<!-- templates/news/about.html -->
+{% extends 'base.html' %}
+
+{% block title %}О нас - Центр ИИ Дубна{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Заголовок -->
+            <div class="text-center mb-5">
+                <h1 class="display-4 fw-bold mb-4">О нас</h1>
+                <p class="lead text-muted">Центр искусственного интеллекта Государственного университета "Дубна"</p>
+            </div>
+
+            <!-- О Центре -->
+            <div class="card border-0 shadow-sm mb-5">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-university fa-3x text-primary mb-3"></i>
+                        <h3 class="fw-bold">О Центре</h3>
+                    </div>
+                    <p class="text-muted">
+                        Центр искусственного интеллекта Государственного университета "Дубна" является научно-исследовательским подразделением, специализирующимся на создании и применении современных технологий искусственного интеллекта. Центр функционирует под руководством Аверкина А.Н. и активно реализует государственное задание Министерства науки и высшего образования Российской Федерации (тема № 124112200072-2).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Основной контент -->
+            <div class="row g-5">
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body p-5">
+                            <div class="text-center mb-4">
+                                <i class="fas fa-rocket fa-3x text-primary mb-3"></i>
+                                <h3 class="fw-bold">Ключевые научные направления</h3>
+                            </div>
+                            <ul class="list-unstyled text-muted">
+                                <li class="mb-3">
+                                    <i class="fas fa-brain text-success me-2"></i>
+                                    <strong>Объяснимый ИИ (XAI 2.0)</strong> — разработка технологий, обеспечивающих интерпретируемость и прозрачность моделей искусственного интеллекта
+                                </li>
+                                <li class="mb-3">
+                                    <i class="fas fa-project-diagram text-success me-2"></i>
+                                    <strong>Гибридные нейро-нечёткие архитектуры</strong> — создание систем, объединяющих нейронные сети и методы нечёткой логики
+                                </li>
+                                <li class="mb-3">
+                                    <i class="fas fa-shield-alt text-success me-2"></i>
+                                    <strong>Доверие и интерпретируемость ИИ</strong> — формирование принципов надёжного и объяснимого ИИ
+                                </li>
+                                <li class="mb-3">
+                                    <i class="fas fa-stethoscope text-success me-2"></i>
+                                    <strong>Когнитивные и диагностические модели</strong> — разработка приложений в медицинской диагностике и других прикладных областях
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body p-5">
+                            <div class="text-center mb-4">
+                                <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                                <h3 class="fw-bold">Кадровый потенциал</h3>
+                            </div>
+                            <div class="mb-4">
+                                <h5 class="fw-bold">Научный состав:</h5>
+                                <ul class="text-muted">
+                                    <li>Директор: А.Н. Аверкин</li>
+                                    <li>Научные сотрудники: Ю.В. Трофимов, А.Н. Шевченко</li>
+                                    <li>Техники: Е.М. Кузнецов, И.П. Муравьев, А.К. Алексеев, А.Д. Лебедев, И.А. Трусов</li>
+                                </ul>
+                            </div>
+                            <div class="mb-4">
+                                <h5 class="fw-bold">Привлечение студентов:</h5>
+                                <ul class="text-muted">
+                                    <li>30 студентов университета активно вовлечены в деятельность Центра</li>
+                                    <li>Руководство более 20 выпускных квалификационных работ и магистерских диссертаций</li>
+                                    <li>Студенты ведущих российских университетов (ИТМО, Иннополис, МФТИ) проходят практику</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Научные результаты и публикации -->
+            <div class="card border-0 shadow-sm mt-5">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-book fa-3x text-primary mb-3"></i>
+                        <h3 class="fw-bold">Научные результаты и публикации</h3>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <h5 class="fw-bold text-primary">Журнальные публикации (11 статей):</h5>
+                            <div class="ms-3">
+                                <h6 class="fw-bold mt-3">В процессе рецензирования:</h6>
+                                <ul class="text-muted">
+                                    <li>1 статья на рассмотрении в журнале Q1 Scopus — "From Correlations to Causality: Multi-Layer Neuro-Symbolic Architecture for Transition to XAI 2.0 with Trust-ADE Protocol" (Information Systems Frontiers, Springer Journals)</li>
+                                </ul>
+                                
+                                <h6 class="fw-bold mt-3">Принято к печати:</h6>
+                                <ul class="text-muted">
+                                    <li>2 работы в журналах высшего уровня K1 ЯДРО РИНЦ</li>
+                                </ul>
+                                
+                                <h6 class="fw-bold mt-3">Опубликовано:</h6>
+                                <ul class="text-muted">
+                                    <li>2 публикации в IEEE Xplore, обе проиндексированы в Scopus</li>
+                                    <li>1 публикация в журнале из перечня ВАК</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <h5 class="fw-bold text-primary">Результаты конференций (22 доклада):</h5>
+                            <div class="ms-3">
+                                <p class="text-muted">Российские и международные конференции: КИИ-2025, NeuroNT-2025, GRID-2025, AI-ZAMAN, Sirius Mathematics of AI, DLCP-2025, ITTMM-2025, Конгресс молодых учёных ИТМО и другие</p>
+                                
+                                <h6 class="fw-bold mt-3">Статьи по итогам докладов:</h6>
+                                <ul class="text-muted">
+                                    <li>9 расширенных статей, рецензированных и одобренных к публикации в международных журналах Scopus/WoS</li>
+                                    <li>14 материалов опубликованы в сборниках конференций, индексируемых в РИНЦ</li>
+                                    <li>5 докладов представлены в устной или постерной форме</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info mt-3">
+                        <strong>Итого публикационные позиции:</strong> 33 публикации (11 журнальных статей + 22 доклада на конференциях)
+                    </div>
+                </div>
+            </div>
+
+            <!-- Награды и признание -->
+            <div class="card border-0 shadow-sm mt-5">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-trophy fa-3x text-primary mb-3"></i>
+                        <h3 class="fw-bold">Награды и признание</h3>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card bg-light border-0 h-100">
+                                <div class="card-body">
+                                    <h5 class="fw-bold text-primary">Конгресс молодых учёных ИТМО (апрель 2025):</h5>
+                                    <p class="text-muted">Лучший доклад молодого учёного — Ю.В. Трофимов за доклад "Использование нечётких множеств для построения гибридного объяснительного искусственного интеллекта нового поколения" (соавторы: А.Н. Аверкин, А.К. Алексеев, А.В. Шевченко)</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <div class="card bg-light border-0 h-100">
+                                <div class="card-body">
+                                    <h5 class="fw-bold text-primary">Научно-практическая конференция "НАУКА НАСТОЯЩЕГО И БУДУЩЕГО":</h5>
+                                    <ul class="text-muted">
+                                        <li>Диплом II степени за работу "Многоуровневый объяснительный ИИ для диагностики пневмонии в рентген-снимках: от GRAD-CAM и LIME до генеративного автоописания с MLOps-интеграцией"</li>
+                                        <li>Диплом II степени за работу "Мягкие измерения нейронечётких составляющих XAI 2.0: мультиуровневая гибридная архитектура (CNN + ANFIS)"</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card bg-warning bg-opacity-10 border-0 mt-3">
+                        <div class="card-body">
+                            <h5 class="fw-bold text-primary">Конкурс молодых учёных "ЛИФТ Будущего":</h5>
+                            <p class="text-muted">Выход в финал конкурса по прикладной области геномных технологий и медицины будущего (из 1200 работ отобрано 15-20 финалистов). Исполнители: Е.М. Кузнецов, И.П. Муравьев; руководитель: Ю.В. Трофимов. Результаты будут объявлены 1 ноября 2025 года.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Результаты интеллектуальной деятельности -->
+            <div class="card border-0 shadow-sm mt-5">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-laptop-code fa-3x text-primary mb-3"></i>
+                        <h3 class="fw-bold">Результаты интеллектуальной деятельности (РИД)</h3>
+                    </div>
+                    
+                    <div class="row g-4">
+                        <div class="col-lg-4">
+                            <div class="card h-100 border-primary">
+                                <div class="card-body">
+                                    <h5 class="card-title fw-bold text-primary">Веб-приложение для интерпретируемой классификации пневмонии лёгких (версия 1.0)</h5>
+                                    <p class="card-text text-muted">Инструмент для поддержки принятия решений при анализе рентгеновских снимков грудной клетки.</p>
+                                    <ul class="text-muted small">
+                                        <li>Классификацию изображений с помощью нейросетей</li>
+                                        <li>Визуальные объяснения решений модели методами объяснимого ИИ (GRAD-CAM, LIME)</li>
+                                        <li>Формирование текстовых заключений с использованием MLOps-интеграции</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-4">
+                            <div class="card h-100 border-primary">
+                                <div class="card-body">
+                                    <h5 class="card-title fw-bold text-primary">Веб-приложение для мультиуровневого и интерпретируемого анализа ХОБЛ (версия 1.0)</h5>
+                                    <p class="card-text text-muted">Приложение для анализа медицинских изображений грудной клетки с целью выявления признаков хронической обструктивной болезни лёгких.</p>
+                                    <ul class="text-muted small">
+                                        <li>Классификацию изображений нейросетями</li>
+                                        <li>Визуальные объяснения работы моделей методами XAI</li>
+                                        <li>Формирование текстовых заключений</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-4">
+                            <div class="card h-100 border-primary">
+                                <div class="card-body">
+                                    <h5 class="card-title fw-bold text-primary">Интерактивная демонстрационная платформа для изучения принципов объяснимого ИИ</h5>
+                                    <p class="card-text text-muted">Программа для интерактивного исследования уязвимостей моделей ИИ в образовательных и исследовательских целях.</p>
+                                    <ul class="text-muted small">
+                                        <li>Моделирование состязательных атак (FGSM, PGD)</li>
+                                        <li>Визуализация логики работы нейросетей методами LIME и SHAP</li>
+                                        <li>Загрузка, анализ и тестирование пользовательских моделей</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

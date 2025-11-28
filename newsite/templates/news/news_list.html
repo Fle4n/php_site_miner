@@ -1,0 +1,275 @@
+<!-- templates/news/news_list.html -->
+{% extends 'base.html' %}
+
+{% block title %}Главная - Новости{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4 py-5">
+    <!-- Заголовок -->
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold mb-3">Последние новости</h1>
+        <p class="lead text-muted">Самые свежие и актуальные новости в реальном времени</p>
+    </div>
+
+    <!-- Контейнер для новостей -->
+    <div id="news-container" class="row g-4">
+        {% for news in news_list %}
+        <div class="col-xxl-2 col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+            <div class="card news-card h-100 border-1">
+                <div class="position-relative overflow-hidden">
+                    <a href="{% url 'news_detail' news.pk %}" class="text-decoration-none">
+                        {% if news.image %}
+                        <img src="{{ news.image.url }}" class="card-img-top" alt="{{ news.title }}" 
+                             style="height: 200px; object-fit: cover;">
+                        {% else %}
+                        <div class="card-img-top bg-gradient-primary d-flex align-items-center justify-content-center" 
+                             style="height: 200px;">
+                            <div class="text-center text-white">
+                                <i class="fas fa-image fa-2x mb-3"></i>
+                                <p class="small mb-0">Изображение отсутствует</p>
+                            </div>
+                        </div>
+                        {% endif %}
+                        <div class="position-absolute top-0 end-0 m-3">
+                            <span class="badge bg-primary bg-opacity-90 px-3 py-2 rounded-pill">
+                                <i class="far fa-clock me-1"></i>
+                                {{ news.telegram_date|date:"d.m" }}
+                            </span>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="card-body d-flex flex-column p-4">
+                    <h6 class="card-title fw-bold mb-3" style="min-height: 3rem; line-height: 1.4;">
+                        <a href="{% url 'news_detail' news.pk %}" class="text-decoration-none text-reset">
+                            {{ news.title }}
+                        </a>
+                    </h6>
+                    <p class="card-text text-muted flex-grow-1 mb-4" style="font-size: 0.875rem; line-height: 1.5;">
+                        {{ news.short_description }}
+                    </p>
+                    <div class="mt-auto">
+                        <a href="{% url 'news_detail' news.pk %}" class="btn btn-primary w-100 py-2">
+                            <i class="fas fa-book-open me-2"></i>Читать
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="card border-0 bg-light">
+                <div class="card-body text-center py-5">
+                    <i class="fas fa-newspaper fa-4x text-muted mb-4"></i>
+                    <h4 class="text-muted">Новости пока не добавлены</h4>
+                    <p class="text-muted mb-0">Скоро здесь появятся свежие новости</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Индикатор загрузки -->
+    <div id="loading-indicator" class="text-center mt-5 d-none">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="visually-hidden">Загрузка...</span>
+        </div>
+        <p class="mt-3 text-muted fw-medium">Загружаем новые новости...</p>
+    </div>
+
+    <!-- Сообщение о конце ленты -->
+    <div id="end-of-news" class="text-center mt-5 d-none">
+        <div class="card border-0 bg-light">
+            <div class="card-body py-4">
+                <i class="fas fa-check-circle fa-2x text-success mb-3"></i>
+                <h5 class="text-muted mb-2">Вы просмотрели все новости!</h5>
+                <p class="text-muted mb-0">Возвращайтесь позже за обновлениями</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// JavaScript для бесконечной прокрутки
+document.addEventListener('DOMContentLoaded', function() {
+    let currentPage = 1;
+    let isLoading = false;
+    let hasMore = true;
+    const newsContainer = document.getElementById('news-container');
+    const loadingIndicator = document.getElementById('loading-indicator');
+    const endOfNews = document.getElementById('end-of-news');
+
+    function loadMoreNews() {
+        if (isLoading || !hasMore) return;
+        
+        isLoading = true;
+        loadingIndicator.classList.remove('d-none');
+        
+        const nextPage = currentPage + 1;
+        
+        fetch(`?page=${nextPage}`, {
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        })
+        .then(response => {
+            if (!response.ok) throw new Error('Network error');
+            return response.json();
+        })
+        .then(data => {
+            if (data.news && data.news.length > 0) {
+                data.news.forEach(news => {
+                    const newsCol = document.createElement('div');
+                    newsCol.className = 'col-xxl-2 col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12';
+                    
+                    const imageHtml = news.image_url ? 
+                        `<img src="${news.image_url}" class="card-img-top" alt="${news.title}" style="height: 200px; object-fit: cover;">` :
+                        `<div class="card-img-top bg-gradient-primary d-flex align-items-center justify-content-center" style="height: 200px;">
+                            <div class="text-center text-white">
+                                <i class="fas fa-image fa-2x mb-3"></i>
+                                <p class="small mb-0">Изображение отсутствует</p>
+                            </div>
+                        </div>`;
+                    
+                    // Форматируем дату из Telegram
+                    const telegramDate = new Date(news.telegram_date);
+                    const day = telegramDate.getDate().toString().padStart(2, '0');
+                    const month = (telegramDate.getMonth() + 1).toString().padStart(2, '0');
+                    const formattedDate = `${day}.${month}`;
+                    
+                    newsCol.innerHTML = `
+                        <div class="card news-card h-100 border-1">
+                            <div class="position-relative overflow-hidden">
+                                <a href="${news.url}" class="text-decoration-none">
+                                    ${imageHtml}
+                                    <div class="position-absolute top-0 end-0 m-3">
+                                        <span class="badge bg-primary bg-opacity-90 px-3 py-2 rounded-pill">
+                                            <i class="far fa-clock me-1"></i>${formattedDate}
+                                        </span>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="card-body d-flex flex-column p-4">
+                                <h6 class="card-title fw-bold mb-3" style="min-height: 3rem; line-height: 1.4;">
+                                    <a href="${news.url}" class="text-decoration-none text-reset">
+                                        ${news.title}
+                                    </a>
+                                </h6>
+                                <p class="card-text text-muted flex-grow-1 mb-4" style="font-size: 0.875rem; line-height: 1.5;">
+                                    ${news.short_description}
+                                </p>
+                                <div class="mt-auto">
+                                    <a href="${news.url}" class="btn btn-primary w-100 py-2">
+                                        <i class="fas fa-book-open me-2"></i>Читать
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    newsContainer.appendChild(newsCol);
+                });
+                
+                currentPage = nextPage;
+                hasMore = data.has_next;
+                
+                if (!hasMore) {
+                    endOfNews.classList.remove('d-none');
+                    window.removeEventListener('scroll', handleScroll);
+                }
+            } else {
+                hasMore = false;
+                endOfNews.classList.remove('d-none');
+                window.removeEventListener('scroll', handleScroll);
+            }
+        })
+        .catch(error => {
+            console.error('Ошибка загрузки:', error);
+            hasMore = false;
+        })
+        .finally(() => {
+            isLoading = false;
+            loadingIndicator.classList.add('d-none');
+        });
+    }
+
+    function handleScroll() {
+        const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
+        if (scrollTop + clientHeight >= scrollHeight - 200) {
+            loadMoreNews();
+        }
+    }
+
+    window.addEventListener('scroll', handleScroll);
+});
+</script>
+
+<style>
+.bg-gradient-primary {
+    background: linear-gradient(135deg, var(--primary-color), #7c3aed);
+}
+
+.news-card {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    background: var(--card-color);
+    border-color: var(--border-color) !important;
+}
+
+.news-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px var(--shadow-color);
+}
+
+.card-img-top {
+    transition: transform 0.4s ease;
+}
+
+.news-card:hover .card-img-top {
+    transform: scale(1.08);
+}
+
+/* Адаптивность */
+@media (max-width: 1400px) {
+    .col-xxl-2 { flex: 0 0 20%; max-width: 20%; }
+}
+
+@media (max-width: 1200px) {
+    .col-xl-2 { flex: 0 0 25%; max-width: 25%; }
+}
+
+@media (max-width: 992px) {
+    .col-lg-3 { flex: 0 0 33.333%; max-width: 33.333%; }
+}
+
+@media (max-width: 768px) {
+    .col-md-4 { flex: 0 0 50%; max-width: 50%; }
+}
+
+@media (max-width: 576px) {
+    .col-sm-6 { flex: 0 0 100%; max-width: 100%; }
+}
+
+#news-container > div {
+    animation: fadeInUp 0.6s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card-title a {
+    color: inherit;
+    transition: color 0.3s ease;
+}
+
+.card-title a:hover {
+    color: var(--primary-color);
+}
+</style>
+{% endblock %}

@@ -1,0 +1,234 @@
+<!-- templates/news/contacts.html -->
+{% extends 'base.html' %}
+
+{% block title %}Контакты - NewsFlow{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Заголовок -->
+            <div class="text-center mb-5">
+                <h1 class="display-4 fw-bold mb-4">Контакты</h1>
+                <p class="lead text-muted">Свяжитесь с нами удобным для вас способом</p>
+            </div>
+
+            <!-- Плашка с Telegram каналом -->
+            <div class="card border-0 shadow-sm mb-5 bg-gradient-primary text-white">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h4 class="fw-bold mb-2">
+                                <i class="fab fa-telegram me-3"></i>Наш Telegram канал
+                            </h4>
+                            <p class="mb-0 opacity-90">Подписывайтесь на наш канал, чтобы первыми получать свежие новости</p>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <a href="https://t.me/aicenterdubna" target="_blank" class="btn btn-light btn-lg px-4 py-2 fw-bold">
+                                <i class="fab fa-telegram me-2"></i>Перейти в канал
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Контактная информация -->
+            <div class="row g-4">
+                <div class="col-12">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-5">
+                            <h3 class="fw-bold mb-4 text-center">Контактная информация</h3>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <div class="d-flex align-items-start">
+                                        <div class="bg-primary bg-opacity-10 p-3 rounded-3 me-4">
+                                            <i class="fas fa-map-marker-alt fa-lg text-primary"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="fw-bold mb-1">Адрес</h6>
+                                            <p class="text-muted mb-0">г. Дубна, где-то там... </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 mb-4">
+                                    <div class="d-flex align-items-start">
+                                        <div class="bg-primary bg-opacity-10 p-3 rounded-3 me-4">
+                                            <i class="fas fa-phone fa-lg text-primary"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="fw-bold mb-1">Телефон</h6>
+                                            <p class="text-muted mb-0">+7 (910) 005 83 87</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 mb-4">
+                                    <div class="d-flex align-items-start">
+                                        <div class="bg-primary bg-opacity-10 p-3 rounded-3 me-4">
+                                            <i class="fas fa-envelope fa-lg text-primary"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="fw-bold mb-1">Email для связи</h6>
+                                            <p class="text-muted mb-0">info@info.ru</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 mb-4">
+                                    <div class="d-flex align-items-start">
+                                        <div class="bg-primary bg-opacity-10 p-3 rounded-3 me-4">
+                                            <i class="fas fa-clock fa-lg text-primary"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="fw-bold mb-1">Режим работы</h6>
+                                            <p class="text-muted mb-1">Пн-Пт: 9:00 - 18:00</p>
+                                            <p class="text-muted mb-0">Сб-Вс: выходной</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Анкета для сотрудничества -->
+            <div class="card border-0 shadow-sm my-5">
+                <div class="card-body p-5">
+                    <h3 class="fw-bold mb-4 text-center">Анкета для сотрудничества</h3>
+                    <p class="text-muted text-center mb-4">Заполните форму ниже, и мы свяжемся с вами в ближайшее время</p>
+                    
+                    <form method="post" action="{% url 'contacts' %}">
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="first_name" class="form-label fw-bold">Имя *</label>
+                                <input type="text" class="form-control form-control-lg" id="first_name" name="first_name" 
+                                       placeholder="Введите ваше имя" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="last_name" class="form-label fw-bold">Фамилия *</label>
+                                <input type="text" class="form-control form-control-lg" id="last_name" name="last_name" 
+                                       placeholder="Введите вашу фамилию" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label fw-bold">Email *</label>
+                                <input type="email" class="form-control form-control-lg" id="email" name="email" 
+                                       placeholder="your@email.com" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="organization" class="form-label fw-bold">Организация</label>
+                                <input type="text" class="form-control form-control-lg" id="organization" name="organization" 
+                                       placeholder="Название вашей организации">
+                            </div>
+                            <div class="col-12">
+                                <label for="message" class="form-label fw-bold">Сообщение *</label>
+                                <textarea class="form-control form-control-lg" id="message" name="message" 
+                                          rows="5" placeholder="Опишите ваше предложение о сотрудничестве..." required></textarea>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="agree" name="agree" required>
+                                    <label class="form-check-label text-muted" for="agree">
+                                        Я согласен на обработку персональных данных
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-12 text-center">
+                                <button type="submit" class="btn btn-primary btn-lg px-5 py-3">
+                                    <i class="fas fa-paper-plane me-2"></i>Отправить заявку
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Быстрые ссылки для связи -->
+            <div class="card border-0 shadow-sm mt-4">
+                <div class="card-body p-5">
+                    <h3 class="fw-bold mb-4 text-center">Быстрые способы связи</h3>
+                    <div class="row text-center">
+                        <div class="col-md-4 mb-4">
+                            <div class="p-4">
+                                <div class="bg-primary bg-opacity-10 p-3 rounded-3 d-inline-block mb-3">
+                                    <i class="fab fa-telegram fa-2x text-primary"></i>
+                                </div>
+                                <h5 class="fw-bold">Telegram</h5>
+                                <p class="text-muted mb-3">Написать в личные сообщения</p>
+                                <a href="https://t.me/aicenterdubna" target="_blank" class="btn btn-outline-primary">
+                                    Написать в Telegram
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="p-4">
+                                <div class="bg-primary bg-opacity-10 p-3 rounded-3 d-inline-block mb-3">
+                                    <i class="fab fa-whatsapp fa-2x text-primary"></i>
+                                </div>
+                                <h5 class="fw-bold">WhatsApp</h5>
+                                <p class="text-muted mb-3">Быстрая связь через WhatsApp</p>
+                                <a href="https://wa.me/79991234567" target="_blank" class="btn btn-outline-primary">
+                                    Написать в WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="p-4">
+                                <div class="bg-primary bg-opacity-10 p-3 rounded-3 d-inline-block mb-3">
+                                    <i class="fas fa-envelope fa-2x text-primary"></i>
+                                </div>
+                                <h5 class="fw-bold">Email</h5>
+                                <p class="text-muted mb-3">Отправить письмо на почту</p>
+                                <a href="mailto:ai-center@uni-dubna.ru" class="btn btn-outline-primary">
+                                    Написать на почту
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #0088cc, #00a8ff);
+}
+
+.bg-gradient-primary:hover {
+    background: linear-gradient(135deg, #0077b6, #0096d6);
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+}
+
+.btn-light {
+    background: white;
+    color: #0088cc;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-light:hover {
+    background: #f8f9fa;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.form-control {
+    border-radius: 12px;
+    border: 2px solid #e2e8f0;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.25);
+}
+</style>
+{% endblock %}

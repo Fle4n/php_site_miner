@@ -1,0 +1,83 @@
+<!-- templates/news/news_detail.html -->
+{% extends 'base.html' %}
+
+{% block title %}{{ news.title }} - NewsFlow{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Хлебные крошки -->
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                        <a href="{% url 'news_list' %}" class="text-decoration-none">
+                            <i class="fas fa-home me-1"></i>Главная
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item active" aria-current="page">Новость</li>
+                </ol>
+            </nav>
+
+            <!-- Заголовок и мета-информация -->
+            <div class="text-center mb-5">
+                <h1 class="display-5 fw-bold mb-4">{{ news.title }}</h1>
+                <div class="d-flex justify-content-center align-items-center text-muted">
+                    <i class="far fa-clock me-2"></i>
+                    <span class="me-4">{{ news.telegram_date|date:"d.m.Y H:i" }}</span>
+                    <i class="far fa-eye me-2"></i>
+                    <span>Просмотров: 0</span>
+                </div>
+            </div>
+
+            <!-- Изображение -->
+            {% if news.image %}
+            <div class="text-center mb-5">
+                <img src="{{ news.image.url }}" alt="{{ news.title }}" 
+                     class="img-fluid rounded-3 shadow" style="max-height: 500px;">
+            </div>
+            {% endif %}
+
+            <!-- Контент -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-5">
+                    <div class="news-content" style="font-size: 1.125rem; line-height: 1.8;">
+                        {{ news.content|linebreaks }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Кнопка возврата -->
+            <div class="text-center mt-5">
+                <a href="{% url 'news_list' %}" class="btn btn-primary btn-lg px-5">
+                    <i class="fas fa-arrow-left me-2"></i>Назад к списку новостей
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.news-content {
+    color: var(--text-primary);
+}
+
+.news-content p {
+    margin-bottom: 1.5rem;
+}
+
+.breadcrumb {
+    background: none;
+    padding: 0;
+}
+
+.breadcrumb-item a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.breadcrumb-item.active {
+    color: var(--text-secondary);
+}
+</style>
+{% endblock %}

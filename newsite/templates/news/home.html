@@ -1,0 +1,244 @@
+<!-- templates/news/home.html -->
+{% extends 'base.html' %}
+
+{% block title %}Главная - НИЦ ИИ Дубна{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Герой-секция -->
+    <div class="hero-section text-center mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h1 class="display-4 fw-bold mb-4">Научно-исследовательский центр искусственного интеллекта</h1>
+                <p class="lead mb-4">Государственный университет "Дубна" - лидер в области передовых исследований искусственного интеллекта и машинного обучения</p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a href="{% url 'about' %}" class="btn btn-light btn-lg">О центре</a>
+                    <a href="{% url 'news_list' %}" class="btn btn-outline-light btn-lg">Новости</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Основные достижения -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3 col-6">
+            <div class="text-center">
+                <div class="display-6 fw-bold text-primary mb-2">33+</div>
+                <div class="text-muted">Научные публикации</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="text-center">
+                <div class="display-6 fw-bold text-primary mb-2">11</div>
+                <div class="text-muted">Журнальные статьи</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="text-center">
+                <div class="display-6 fw-bold text-primary mb-2">30+</div>
+                <div class="text-muted">Студентов в проектах</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="text-center">
+                <div class="display-6 fw-bold text-primary mb-2">3</div>
+                <div class="text-muted">Разработанных приложения</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Основные направления -->
+    <div class="row g-4 mb-5">
+        <div class="col-12">
+            <h2 class="text-center fw-bold mb-5">Ключевые научные направления</h2>
+        </div>
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain fa-2x text-primary"></i>
+                        </div>
+                        <h4 class="fw-bold ms-3 mb-0">Объяснимый ИИ (XAI 2.0)</h4>
+                    </div>
+                    <p class="text-muted">Разработка технологий, обеспечивающих интерпретируемость и прозрачность моделей искусственного интеллекта. Создание методов, позволяющих понять и объяснить решения, принимаемые ИИ-системами.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="feature-icon">
+                            <i class="fas fa-project-diagram fa-2x text-primary"></i>
+                        </div>
+                        <h4 class="fw-bold ms-3 mb-0">Гибридные архитектуры</h4>
+                    </div>
+                    <p class="text-muted">Создание систем, объединяющих нейронные сети и методы нечёткой логики. Разработка нейро-нечётких архитектур для повышения эффективности и интерпретируемости моделей.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt fa-2x text-primary"></i>
+                        </div>
+                        <h4 class="fw-bold ms-3 mb-0">Доверие и безопасность ИИ</h4>
+                    </div>
+                    <p class="text-muted">Формирование принципов надёжного и объяснимого ИИ. Исследование методов защиты от состязательных атак и обеспечение безопасности ИИ-систем.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="feature-icon">
+                            <i class="fas fa-stethoscope fa-2x text-primary"></i>
+                        </div>
+                        <h4 class="fw-bold ms-3 mb-0">Медицинская диагностика</h4>
+                    </div>
+                    <p class="text-muted">Разработка когнитивных и диагностических моделей для приложений в медицинской диагностике. Создание систем анализа медицинских изображений с использованием методов XAI.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Разработанные приложения -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-center fw-bold mb-5">Разработанные приложения</h2>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-primary">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold text-primary">
+                        <i class="fas fa-lungs me-2"></i>Диагностика пневмонии
+                    </h5>
+                    <p class="card-text text-muted">Веб-приложение для интерпретируемой классификации пневмонии по рентгеновским снимкам с визуализацией решений модели.</p>
+                    <ul class="text-muted small">
+                        <li>Классификация нейросетями</li>
+                        <li>Визуальные объяснения GRAD-CAM, LIME</li>
+                        <li>Текстовые заключения с MLOps</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-primary">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold text-primary">
+                        <i class="fas fa-lung me-2"></i>Анализ ХОБЛ
+                    </h5>
+                    <p class="card-text text-muted">Мультиуровневый интерпретируемый анализ хронической обструктивной болезни легких по медицинским изображениям.</p>
+                    <ul class="text-muted small">
+                        <li>Классификация изображений</li>
+                        <li>Визуальные объяснения XAI</li>
+                        <li>Автоматические заключения</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-primary">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold text-primary">
+                        <i class="fas fa-graduation-cap me-2"></i>Образовательная платформа
+                    </h5>
+                    <p class="card-text text-muted">Интерактивная демонстрационная платформа для изучения принципов объяснимого ИИ через моделирование атак.</p>
+                    <ul class="text-muted small">
+                        <li>Моделирование атак FGSM, PGD</li>
+                        <li>Визуализация LIME и SHAP</li>
+                        <li>Тестирование пользовательских моделей</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Награды и достижения -->
+    <div class="card border-0 shadow-sm mb-5">
+        <div class="card-body p-5">
+            <h2 class="text-center fw-bold mb-4">Награды и достижения</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-start">
+                        <i class="fas fa-trophy text-warning fa-2x me-3 mt-1"></i>
+                        <div>
+                            <h5 class="fw-bold">Конгресс молодых учёных ИТМО</h5>
+                            <p class="text-muted mb-2">Лучший доклад молодого учёного - Ю.В. Трофимов</p>
+                            <small class="text-muted">Апрель 2025</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="d-flex align-items-start">
+                        <i class="fas fa-award text-warning fa-2x me-3 mt-1"></i>
+                        <div>
+                            <h5 class="fw-bold">Конференция "НАУКА НАСТОЯЩЕГО И БУДУЩЕГО"</h5>
+                            <p class="text-muted mb-2">2 диплома II степени за научные работы</p>
+                            <small class="text-muted">2025 год</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="d-flex align-items-start">
+                        <i class="fas fa-medal text-warning fa-2x me-3 mt-1"></i>
+                        <div>
+                            <h5 class="fw-bold">Конкурс "ЛИФТ Будущего"</h5>
+                            <p class="text-muted mb-2">Выход в финал (из 1200 работ отобрано 15-20)</p>
+                            <small class="text-muted">Финал 1 ноября 2025</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="d-flex align-items-start">
+                        <i class="fas fa-star text-warning fa-2x me-3 mt-1"></i>
+                        <div>
+                            <h5 class="fw-bold">Международные публикации</h5>
+                            <p class="text-muted mb-2">Статьи в IEEE Xplore, журналах Scopus Q1</p>
+                            <small class="text-muted">Постоянная публикационная активность</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Быстрые ссылки -->
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center p-4">
+                    <i class="fas fa-newspaper fa-3x text-primary mb-3"></i>
+                    <h5 class="fw-bold">Новости центра</h5>
+                    <p class="text-muted mb-3">Будьте в курсе последних событий и достижений</p>
+                    <a href="{% url 'news_list' %}" class="btn btn-primary">Читать новости</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center p-4">
+                    <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                    <h5 class="fw-bold">О нас</h5>
+                    <p class="text-muted mb-3">Узнайте больше о нашей команде и исследованиях</p>
+                    <a href="{% url 'about' %}" class="btn btn-primary">Подробнее</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center p-4">
+                    <i class="fas fa-envelope fa-3x text-primary mb-3"></i>
+                    <h5 class="fw-bold">Связаться с нами</h5>
+                    <p class="text-muted mb-3">Есть вопросы или предложения? Напишите нам</p>
+                    <a href="{% url 'contacts' %}" class="btn btn-primary">Контакты</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
